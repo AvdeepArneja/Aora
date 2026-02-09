@@ -1,35 +1,111 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { StyleSheet, Text, View, Image } from "react-native";
+import React from "react";
+import { Tabs } from "expo-router";
+import icons from "../../constants/icons";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+const _layout = () => {
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+    <>
+      <Tabs
+        screenOptions={{
+          tabBarShowLabel: false,
+          tabBarActiveTintColor: "#FFA001",
+          tabBarInactiveTintColor: "#CDCDE0",
+          tabBarStyle: { backgroundColor: "#161622" ,borderTopColor : "#232533", borderTopWidth : 1 ,height : 84},
         }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
+      >
+        <Tabs.Screen
+          name="home"
+          options={{
+            title: "Home",
+            headerShown: false,
+            tabBarIcon: ({ color, focused }) => (
+              <View className="items-center justify-center w-20 h-10 mt-1 ">
+                <Image
+                  source={icons.home}
+                  resizeMode="contain"
+                  tintColor={focused ? "yellow" : "#9ca3af"}
+                  className="w-8 h-8"
+                />
+                <Text
+                  className={`${focused ? "font-psemibold" : "font-pregular"} text-xs text-white`}
+                >
+                  Home
+                </Text>
+              </View>
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="bookmark"
+          options={{
+            title: "Bookmark",
+            headerShown: false,
+            tabBarIcon: ({ color, focused }) => (
+              <View className="items-center justify-center w-20 h-10 mt-1 ">
+                <Image
+                  source={icons.bookmark}
+                  resizeMode="contain"
+                  tintColor={focused ? "yellow" : "#9ca3af"}
+                  className="w-8 h-8"
+                />
+                <Text
+                  className={`${focused ? "font-psemibold" : "font-pregular"} text-xs text-white`}
+                >
+                  Bookmark
+                </Text>
+              </View>
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="create"
+          options={{
+            title: "Create",
+            headerShown: false,
+            tabBarIcon: ({ color, focused }) => (
+              <View className="items-center justify-center w-20 h-10 mt-1 ">
+                <Image
+                  source={icons.plus}
+                  resizeMode="contain"
+                  tintColor={focused ? "yellow" : "#9ca3af"}
+                  className="w-10 h-8"
+                />
+                <Text
+                  className={`${focused ? "font-psemibold" : "font-pregular"} text-xs text-white`}
+                >
+                  Create
+                </Text>
+              </View>
+            ),
+          }}
+        />
+
+        <Tabs.Screen
+          name="profile"
+          options={{
+            title: "Profile",
+            headerShown: false,
+            tabBarIcon: ({ color, focused }) => (
+              <View className="items-center justify-center w-20 h-10 mt-1 ">
+                <Image
+                  source={icons.profile}
+                  resizeMode="contain"
+                  tintColor={focused ? "yellow" : "#9ca3af"}
+                  className="w-8 h-8"
+                />
+                <Text
+                  className={`${focused ? "font-psemibold" : "font-pregular"} text-xs text-white`}
+                >
+                  Profile
+                </Text>
+              </View>
+            ),
+          }}
+        />
+      </Tabs>
+    </>
   );
-}
+};
+
+export default _layout;
